@@ -1,22 +1,19 @@
-# Python Expense Tracker (Week 2)
+# Expense Tracker (SQLite CLI)
 
-A command-line expense tracking application built in Python for **Week 2: Classes, Modules and Clean Data** of my SkillMe Python internship. This update refactors the Week 1 script into object-oriented classes and separate modules, adds data cleaning for messy CSV files, and supports persistent adding, searching, and JSON report exports.
+A command-line Python application for tracking personal expenses, backed by a local SQLite database (`expenses.db`). Built as part of **Week 3: Save to SQLite and Handle Errors** (SkillMe Internship).
 
 ## Features
-
-- **Object-Oriented Design:** Uses `Expense` and `ExpenseTracker` classes to organize data and logic cleanly.
-- **Modular Structure:** Splits responsibilities across `tracker.py`, `storage.py`, and `main.py`.
-- **Clean Data Loading:** Safely skips blank or invalid rows (e.g., empty amounts or text like `abc`), normalizes category names (`.strip().title()`), and reports how many rows were skipped.
-- **Add Expenses:** Validates user input and appends new expenses directly to `expenses.csv` so data persists across restarts.
-- **Case-Insensitive Search:** Searches expense descriptions by keyword regardless of capitalization.
-- **JSON Report Export:** Exports category-wise expense totals to `report.json`.
+- **SQLite Storage:** Persists all expenses safely in `expenses.db` using Python's built-in `sqlite3` module and parameterized queries (`?` placeholders).
+- **Duplicate Prevention:** Uses a `UNIQUE` constraint on `(date, category, amount, description)` with `INSERT OR IGNORE` so re-importing the same CSV skips duplicates cleanly.
+- **CSV Import:** Reuses data-cleaning and validation logic to import expenses from CSV files with a summary of added, duplicate, and invalid rows.
+- **Monthly Filtering:** View all-time category totals or filter by a specific month (`YYYY-MM`).
+- **Friendly Error Handling:** Catches missing files, bad column headers, invalid amounts, and database errors to print clean one-line messages instead of raw tracebacks.
 
 ## Project Structure
-
 ```text
-├── main.py          # Command-line menu loop
-├── tracker.py       # Expense and ExpenseTracker classes
-├── storage.py       # CSV loading/saving and JSON export logic
-├── expenses.csv     # Expense records (includes messy test rows)
-├── report.json      # Generated category totals report
-└── README.md        # Project documentation
+├── db.py           # SQLite connection, table creation, and SQL query helpers
+├── tracker.py      # ExpenseTracker class and CSV import/cleaning logic
+├── main.py         # argparse CLI entry point and error handling
+├── data/
+│   └── expenses.csv
+└── README.md
