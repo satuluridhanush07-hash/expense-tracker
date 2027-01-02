@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Expenses</title>
+</head>
+<body>
+  <h1>Expenses</h1>
+  <p><a href="/">← Back to Dashboard</a></p>
+
+  <!-- Add Expense Form -->
+  <h2>Add Expense</h2>
+  {% if error %}
+    <p style="color: red;"><strong>{{ error }}</strong></p>
+  {% endif %}
+
+  <form method="POST" action="/expenses">
+    <label>Date: <input type="date" name="date" required></label><br><br>
+    <label>Category: <input type="text" name="category" placeholder="e.g., Food" required></label><br><br>
+    <label>Amount: <input type="text" name="amount" placeholder="e.g., 250" required></label><br><br>
+    <label>Description: <input type="text" name="description" placeholder="Optional note"></label><br><br>
+    <button type="submit">Add Expense</button>
+  </form>
+
+  <hr>
+
+  <!-- Month Filter -->
+  <h2>Expense List</h2>
+  <form method="GET" action="/expenses">
+    <label>Filter by month (YYYY-MM):
+      <input type="text" name="month" value="{{ month }}" placeholder="2025-03">
+    </label>
+    <button type="submit">Filter</button>
+    <a href="/expenses">Clear</a>
+  </form>
+
+  <br>
+
+  <!-- Expenses Table -->
+  <table border="1" cellpadding="8">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in expenses %}
+      <tr>
+        <td>{{ item.date }}</td>
+        <td>{{ item.category }}</td>
+        <td>₹{{ "%.2f"|format(item.amount) }}</td>
+        <td>{{ item.description }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4">No expenses found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

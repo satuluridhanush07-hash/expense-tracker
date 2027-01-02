@@ -1,19 +1,28 @@
-# Expense Tracker (SQLite CLI)
+# Expense Tracker (CLI + Flask Web Dashboard)
 
-A command-line Python application for tracking personal expenses, backed by a local SQLite database (`expenses.db`). Built as part of **Week 3: Save to SQLite and Handle Errors** (SkillMe Internship).
+A local Python expense tracking application built with **SQLite**, **Flask**, and **pytest**. It supports both command-line CSV imports/reporting and a browser-based web dashboard for viewing totals, filtering by month, and adding new expenses.
+
+---
 
 ## Features
-- **SQLite Storage:** Persists all expenses safely in `expenses.db` using Python's built-in `sqlite3` module and parameterized queries (`?` placeholders).
-- **Duplicate Prevention:** Uses a `UNIQUE` constraint on `(date, category, amount, description)` with `INSERT OR IGNORE` so re-importing the same CSV skips duplicates cleanly.
-- **CSV Import:** Reuses data-cleaning and validation logic to import expenses from CSV files with a summary of added, duplicate, and invalid rows.
-- **Monthly Filtering:** View all-time category totals or filter by a specific month (`YYYY-MM`).
-- **Friendly Error Handling:** Catches missing files, bad column headers, invalid amounts, and database errors to print clean one-line messages instead of raw tracebacks.
+- **SQLite Storage (`db.py`):** Stores expenses locally in `expenses.db` with duplicate protection.
+- **Web Dashboard (`app.py`):**
+  - `/` — Displays total amount spent and a category-wise totals table.
+  - `/expenses` — Lists all expenses, supports filtering by month (`?month=YYYY-MM`), and provides an **Add Expense** form with amount validation.
+- **Automated Tests (`test_app.py`):** 4 `pytest` unit tests using `tmp_path` for isolated, throwaway SQLite databases.
+- **CLI Support (`main.py`):** Import expenses from CSV files and manage records from the terminal.
+
+---
 
 ## Project Structure
 ```text
-├── db.py           # SQLite connection, table creation, and SQL query helpers
-├── tracker.py      # ExpenseTracker class and CSV import/cleaning logic
-├── main.py         # argparse CLI entry point and error handling
-├── data/
-│   └── expenses.csv
+expense-tracker/
+├── app.py               # Flask web application and routes
+├── db.py                # SQLite database helper functions
+├── main.py              # CLI commands (import, add, summary)
+├── test_app.py          # Automated pytest suite
+├── requirements.txt     # Python dependencies (Flask, pytest)
+├── templates/
+│   ├── index.html       # Dashboard template
+│   └── expenses.html    # Expenses list, filter, and form template
 └── README.md
